@@ -33,18 +33,19 @@ public abstract class BaseView implements View {
         if (productos.isEmpty()) return "(Sin productos)";
 
         StringBuilder sb = new StringBuilder();
-        sb.append(String.format("%-5s %-25s %-12s%n", "ID", "NOMBRE", "PRECIO"));
-        sb.append("-".repeat(45)).append("\n");
+        sb.append(String.format("%-5s %-20s %-18s %-12s %-8s%n",
+                "ID", "NOMBRE", "CATEGORIA", "PRECIO", "STOCK"));
+        sb.append("-".repeat(70)).append("\n");
         for (Producto p : productos) {
-            sb.append(String.format("%-5d %-25s %-12.2f%n",
-                    p.getId(), p.getNombre(), p.getPrecio()));
+            sb.append(String.format("%-5d %-20s %-18s %-12.2f %-8d%n",
+                    p.getId(), p.getNombre(), p.getCategoria(), p.getPrecio(), p.getStock()));
         }
         return sb.toString();
     }
 
     protected String formatProducto(Producto p) {
-        return String.format("ID: %d%nNombre: %s%nPrecio: %.2f",
-                p.getId(), p.getNombre(), p.getPrecio());
+        return String.format("ID: %d%nNombre: %s%nCategoria: %s%nPrecio: %.2f%nStock: %d",
+                p.getId(), p.getNombre(), p.getCategoria(), p.getPrecio(), p.getStock());
     }
 
     protected String buildMenu(String[] options, String title) {

@@ -3,20 +3,26 @@ package com.app.model.entity;
 public class Producto {
     private int id;
     private String nombre;
+    private String categoria;
     private double precio;
+    private int stock;
 
     public Producto() {
     }
 
-    public Producto(int id, String nombre, double precio) {
+    public Producto(int id, String nombre, String categoria, double precio, int stock) {
         this.id = id;
         this.nombre = nombre;
+        this.categoria = categoria;
         this.precio = precio;
+        this.stock = stock;
     }
 
-    public Producto(String nombre, double precio) {
+    public Producto(String nombre, String categoria, double precio, int stock) {
         this.nombre = nombre;
+        this.categoria = categoria;
         this.precio = precio;
+        this.stock = stock;
     }
 
     public int getId() {
@@ -35,6 +41,14 @@ public class Producto {
         this.nombre = nombre;
     }
 
+    public String getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
+    }
+
     public double getPrecio() {
         return precio;
     }
@@ -43,12 +57,22 @@ public class Producto {
         this.precio = precio;
     }
 
+    public int getStock() {
+        return stock;
+    }
+
+    public void setStock(int stock) {
+        this.stock = stock;
+    }
+
     @Override
     public String toString() {
         return "Producto{" +
                 "id=" + id +
                 ", nombre='" + nombre + '\'' +
+                ", categoria='" + categoria + '\'' +
                 ", precio=" + precio +
+                ", stock=" + stock +
                 '}';
     }
 }

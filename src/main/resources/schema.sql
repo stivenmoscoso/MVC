@@ -27,13 +27,28 @@ CREATE INDEX IF NOT EXISTS idx_nombre ON usuarios(nombre);
 --     INDEX idx_nombre (nombre)
 -- );
 
+-- CREATE TABLE IF NOT EXISTS producto (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     nombre VARCHAR(100) NOT NULL,
+--     categoria VARCHAR(100) NOT NULL,
+--     precio DECIMAL(10,2) NOT NULL,
+--     stock INT NOT NULL DEFAULT 0
+-- );
+
+-- INSERT INTO producto (nombre, categoria, precio, stock) VALUES
+-- ('Teclado', 'Perifericos', 120.50, 15),
+-- ('Mouse', 'Perifericos', 80.00, 30),
+-- ('Monitor', 'Pantallas', 950.99, 8);
+
 CREATE TABLE IF NOT EXISTS producto (
     id SERIAL PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
-    precio DECIMAL(10,2) NOT NULL
+    categoria VARCHAR(100) NOT NULL,
+    precio DECIMAL(10,2) NOT NULL,
+    stock INTEGER NOT NULL DEFAULT 0
 );
 
-INSERT INTO producto (nombre, precio) VALUES
-('Teclado', 120.50),
-('Mouse', 80.00),
-('Monitor', 950.99);
+INSERT INTO producto (nombre, categoria, precio, stock) VALUES
+('Teclado', 'Perifericos', 120.50, 15),
+('Mouse', 'Perifericos', 80.00, 30),
+('Monitor', 'Pantallas', 950.99, 8);
