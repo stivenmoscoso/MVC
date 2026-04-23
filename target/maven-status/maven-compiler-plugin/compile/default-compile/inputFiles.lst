@@ -1,0 +1,17 @@
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/Main.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/config/AppConfig.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/controller/ProductoController.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/controller/UsuarioController.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/dao/GenericDAO.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/dao/ProductoDAO.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/dao/UsuarioDAO.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/dao/impl/GenericDAOImpl.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/dao/impl/ProductoDAOImpl.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/dao/impl/UsuarioDAOImpl.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/db/ConnectionManager.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/model/entity/Producto.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/model/entity/Usuario.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/view/BaseView.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/view/ConsoleView.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/view/SwingView.java
+/home/stiven/practice mvc/new_practice/src/main/java/com/app/view/View.java

@@ -1,0 +1,97 @@
+package com.app.view;
+
+import com.app.model.entity.Producto;
+import com.app.model.entity.Usuario;
+
+import javax.swing.JOptionPane;
+import java.util.List;
+
+/**
+ * Vista basada en JOptionPane (Swing).
+ * Reutiliza la logica de formato de BaseView.
+ */
+public class SwingView extends BaseView {
+
+    private String[] currentOptions = new String[0];
+    private String currentTitle = "Menu";
+
+    @Override
+    public void showMessage(String msg) {
+        JOptionPane.showMessageDialog(null, msg, "Informacion",
+                JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    @Override
+    public void showError(String msg) {
+        JOptionPane.showMessageDialog(null, msg, "Error",
+                JOptionPane.ERROR_MESSAGE);
+    }
+
+    @Override
+    public void showUsuarios(List<Usuario> usuarios) {
+        JOptionPane.showMessageDialog(null,
+                formatUsuarios(usuarios), "Lista de Usuarios",
+                JOptionPane.PLAIN_MESSAGE);
+    }
+
+    @Override
+    public void showUsuario(Usuario usuario) {
+        JOptionPane.showMessageDialog(null,
+                formatUsuario(usuario), "Detalle de Usuario",
+                JOptionPane.PLAIN_MESSAGE);
+    }
+
+    @Override
+    public void showProductos(List<Producto> productos) {
+        JOptionPane.showMessageDialog(null,
+                formatProductos(productos), "Lista de Productos",
+                JOptionPane.PLAIN_MESSAGE);
+    }
+
+    @Override
+    public void showProducto(Producto producto) {
+        JOptionPane.showMessageDialog(null,
+                formatProducto(producto), "Detalle de Producto",
+                JOptionPane.PLAIN_MESSAGE);
+    }
+
+    @Override
+    public String askInput(String prompt) {
+        return JOptionPane.showInputDialog(null, prompt);
+    }
+
+    @Override
+    public boolean confirm(String question) {
+        int r = JOptionPane.showConfirmDialog(null, question,
+                "Confirmar", JOptionPane.YES_NO_OPTION);
+        return r == JOptionPane.YES_OPTION;
+    }
+
+    @Override
+    public void showMenu(String[] options, String title) {
+        this.currentOptions = options;
+        this.currentTitle = title;
+    }
+
+    @Override
+    public int getMenuChoice() {
+        if (currentOptions == null || currentOptions.length == 0) {
+            return -1;
+        }
+
+        Object sel = JOptionPane.showInputDialog(
+                null, "Selecciona una opcion:", currentTitle,
+                JOptionPane.PLAIN_MESSAGE, null, currentOptions, currentOptions[0]);
+
+        if (sel == null) {
+            return currentOptions.length;
+        }
+
+        for (int i = 0; i < currentOptions.length; i++) {
+            if (currentOptions[i].equals(sel)) {
+                return i + 1;
+            }
+        }
+        return -1;
+    }
+}
